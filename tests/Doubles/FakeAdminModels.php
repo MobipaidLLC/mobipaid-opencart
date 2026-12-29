@@ -23,8 +23,13 @@ final class FakeAdminModels
   $this->saved[$code] = $settings;
  }
 
- public function addEvent(string $code, string $trigger, string $action): void
+ /** OpenCart 3 passes three strings, OpenCart 4 one array; an OpenCart 4 code can hold several events. */
+ public function addEvent(string|array $code, string $trigger = '', string $action = ''): void
  {
+  if (is_array($code)) {
+   $this->events[$code['code']][$code['trigger']] = $code['action'];
+   return;
+  }
   $this->events[$code] = [$trigger, $action];
  }
 

@@ -394,6 +394,10 @@ class ControllerMobipaid extends Controller
    : trim($this->language->get('TEXT_PAYMENT_FAILED') . ' ' . $result['message']);
 
   try {
+   $statusId = $log->getOrderStatusId($isPaid ? 'processing' : 'failed');
+   $this->model_checkout_order->addOrderHistory($orderId, $statusId, $comment, false);
+
+   // Saved last: if the order update fails, Mobipaid's retry must not find the payment as already handled.
    $log->saveOrder([
     'order_id' => $orderId,
     'payment_id' => $paymentId,
@@ -401,9 +405,6 @@ class ControllerMobipaid extends Controller
     'currency' => $result['currency'],
     'result' => $isPaid ? 'success' : 'failed',
    ]);
-
-   $statusId = $log->getOrderStatusId($isPaid ? 'processing' : 'failed');
-   $this->model_checkout_order->addOrderHistory($orderId, $statusId, $comment, false);
   } catch (\Exception $e) {
    $log->warning('Mobipaid could not update order #' . $orderId . ': ' . $e->getMessage());
    return 500;
@@ -491,7 +492,7 @@ class ControllerMobipaid extends Controller
  {
   $entry = $this->cache->get($this->rateLimitKey($clientIp));
 
-  return is_array($entry) && $entry['until'] > time() && $entry['count'] >= self::MAX_FAILURES;
+  return isset($entry['until'], $entry['count']) && $entry['until'] > time() && $entry['count'] >= self::MAX_FAILURES;
  }
 
  /**
@@ -507,7 +508,7 @@ class ControllerMobipaid extends Controller
  {
   $key = $this->rateLimitKey($clientIp);
   $entry = $this->cache->get($key);
-  $count = (is_array($entry) && $entry['until'] > time()) ? $entry['count'] : 0;
+  $count = (isset($entry['until'], $entry['count']) && $entry['until'] > time()) ? $entry['count'] : 0;
 
   $this->cache->set($key, ['count' => $count + 1, 'until' => time() + self::FAILURE_WINDOW]);
  }
