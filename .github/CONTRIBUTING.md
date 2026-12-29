@@ -22,7 +22,9 @@ git checkout -b develop-1.0.0
 
 - Implement features, bug fixes, or documentation updates.
 - Update the extension version numbers across:
-  - `src/catalog/controller/mobipaid/mobipaidapi.php` (constant `VERSION`)
+  - `src/opencart3/catalog/controller/mobipaid/mobipaidapi.php` (constant `VERSION`)
+  - `src/opencart4/system/library/api.php` (constant `VERSION`)
+  - `src/opencart4/install.json`
   - `changelog.md`
 - Ensure the tests and coding standard checks pass:
   ```bash
@@ -93,7 +95,7 @@ git push origin v1.0.0
 ```
 
 Draft and publish the formal release notes at:
-👉 **[Mobipaid for OpenCart 3 Releases](https://github.com/MobipaidLLC/mobipaid-opencart3/releases)**
+👉 **[Mobipaid for OpenCart Releases](https://github.com/MobipaidLLC/mobipaid-opencart/releases)**
 
 You can automatically generate release notes using:
 
@@ -103,14 +105,19 @@ node .github/scripts/generate-release-notes.mjs
 
 ---
 
-## OpenCart Package
+## OpenCart 3 and OpenCart 4
 
-Build the installable archive from `src/` so its contents sit in an `upload/` folder, as the OpenCart Extension Installer expects:
+The two versions load extensions differently, so each has its own folder: `src/opencart3/` and `src/opencart4/`. The API client, security helpers, POS link helpers and translations are the same in both; change them in both folders, or `ParityTest` fails.
+
+## Packages
+
+Build both packages into `build/`:
 
 ```bash
-mkdir -p build/upload
-cp -r src/* build/upload/
-(cd build && zip -r ../mobipaid-opencart3-1.0.0.ocmod.zip upload)
+python .github/scripts/build-packages.py
 ```
 
-Attach the `.ocmod.zip` to the GitHub release and, when listed, upload it to the [OpenCart Marketplace](https://www.opencart.com/index.php?route=marketplace/extension).
+- `mobipaid.ocmod.zip`: OpenCart 4, for **Extensions > Installer**. Keep this file name, because OpenCart 4 uses it as the extension code.
+- `mobipaid-opencart3-<version>.zip`: OpenCart 3, to copy into the store.
+
+Attach both to the GitHub release and, when listed, upload them to the [OpenCart Marketplace](https://www.opencart.com/index.php?route=marketplace/extension).
