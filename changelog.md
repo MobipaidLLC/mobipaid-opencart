@@ -1,3 +1,9 @@
+## 1.2.0 - 30 Dec 2026 - shop version compatible OpenCart 3.0.3.9 - 3.0.5.1 and 4.1.0.0 - 4.1.0.4
+
+- add support for opencart 4.1.0.0 - 4.1.0.4 (php 8.1 or later), installed with the extension installer
+- fix paid orders staying unpaid when the first order update failed and mobipaid sent the webhook again
+- rename the repository to mobipaid-opencart and keep the opencart 3 and 4 sources in src/opencart3 and src/opencart4
+
 ## 1.1.1 - 16 Dec 2026 - shop version compatible OpenCart 3.0.3.9 - 3.0.5.1
 
 - refund from the order history without core edits (event mobipaid_refund)
