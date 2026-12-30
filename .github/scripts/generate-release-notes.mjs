@@ -175,7 +175,7 @@ export function generateReleaseNotes() {
  }
 
  const repoSlug =
-  process.env.GITHUB_REPOSITORY || "MobipaidLLC/mobipaid-opencart3";
+  process.env.GITHUB_REPOSITORY || "MobipaidLLC/mobipaid-opencart";
  const changelogUrl = previousTag
   ? `https://github.com/${repoSlug}/compare/${previousTag}...${rawVersion}`
   : `https://github.com/${repoSlug}/commits/${rawVersion}`;

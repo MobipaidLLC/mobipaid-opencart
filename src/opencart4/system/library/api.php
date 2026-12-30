@@ -5,7 +5,7 @@
  * Licensed under the GNU General Public License v3.0 or later; see LICENSE.
  */
 
-require_once __DIR__ . '/mobipaidsecurity.php';
+namespace Opencart\System\Library\Extension\Mobipaid;
 
 /**
  * Static client for the Mobipaid REST API.
@@ -15,12 +15,12 @@ require_once __DIR__ . '/mobipaidsecurity.php';
  *
  * @since 1.0.0
  */
-class MobipaidApi
+class Api
 {
  /**
   * Extension version, sent in the User-Agent header and shown in the admin.
   */
- public const VERSION = '1.1.1';
+ public const VERSION = '1.2.0';
 
  /**
   * Hosts this client is allowed to call; any other host is refused (SSRF protection).
@@ -94,7 +94,7 @@ class MobipaidApi
  public static function configure($accessKey): void
  {
   self::$access_key = is_string($accessKey) ? trim($accessKey) : '';
-  self::$is_test_mode = MobipaidSecurity::isTestKey(self::$access_key);
+  self::$is_test_mode = Security::isTestKey(self::$access_key);
  }
 
  /**
@@ -130,7 +130,7 @@ class MobipaidApi
    return self::errorResponse('Refused to call a non-Mobipaid URL or method.');
   }
 
-  if (!MobipaidSecurity::isValidAccessKey(self::$access_key)) {
+  if (!Security::isValidAccessKey(self::$access_key)) {
    return self::errorResponse('Mobipaid access key is missing or invalid.');
   }
 
@@ -244,7 +244,7 @@ class MobipaidApi
   * Replace the merchant's POS link settings.
   *
   * Sent once (PUT is never retried); PUT /pos resets every setting left
-  * out of the body, so build it with MobipaidPosLink::updateBody().
+  * out of the body, so build it with PosLink::updateBody().
   *
   * @param array $body Complete POS link settings.
   * @return array Normalised response.
@@ -280,7 +280,7 @@ class MobipaidApi
   */
  public static function doRefund($paymentId, array $body): array
  {
-  if (!MobipaidSecurity::isValidPaymentId($paymentId)) {
+  if (!Security::isValidPaymentId($paymentId)) {
    return self::errorResponse('Invalid payment ID.');
   }
 
@@ -298,7 +298,7 @@ class MobipaidApi
   */
  public static function getPayment($paymentId): array
  {
-  if (!MobipaidSecurity::isValidPaymentId($paymentId)) {
+  if (!Security::isValidPaymentId($paymentId)) {
    return self::errorResponse('Invalid payment ID.');
   }
 

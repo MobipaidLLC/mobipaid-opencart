@@ -34,4 +34,4 @@
 
 - None in this release.
 
-**Full Changelog**: https://github.com/MobipaidLLC/mobipaid-opencart3/compare/<vPrevious>...<vX.X.X>
+**Full Changelog**: https://github.com/MobipaidLLC/mobipaid-opencart/compare/<vPrevious>...<vX.X.X>

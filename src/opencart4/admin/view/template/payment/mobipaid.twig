@@ -1,0 +1,120 @@
+{{ header }}{{ column_left }}
+<div id="content">
+ <div class="page-header">
+  <div class="container-fluid">
+   <div class="float-end">
+    <button type="submit" form="form-payment" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+    <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+   </div>
+   <h1>{{ heading_title }}</h1>
+   <ol class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+   </ol>
+  </div>
+ </div>
+ <div class="container-fluid">
+  {% if not access_key_saved %}
+  <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ text_setup }}</div>
+  {% endif %}
+  <div class="card">
+   <div class="card-header">
+    <i class="fa-solid fa-pencil"></i> {{ BACKEND_CH_EDIT }} <span class="float-end">{{ version|e }}</span>
+   </div>
+   <div class="card-body">
+    <form id="form-payment" action="{{ save }}" method="post" data-oc-toggle="ajax">
+     <div class="row mb-3">
+      <label for="input-title" class="col-sm-2 col-form-label">{{ BACKEND_CH_TITLE }}</label>
+      <div class="col-sm-10">
+       <input type="text" name="payment_mobipaid_title" value="{{ payment_mobipaid_title }}" placeholder="{{ BACKEND_CH_TITLE }}" id="input-title" class="form-control"/>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-description" class="col-sm-2 col-form-label">{{ BACKEND_CH_DESCRIPTION }}</label>
+      <div class="col-sm-10">
+       <input type="text" name="payment_mobipaid_description" value="{{ payment_mobipaid_description }}" placeholder="{{ BACKEND_CH_DESCRIPTION }}" id="input-description" class="form-control"/>
+      </div>
+     </div>
+     <div class="row mb-3 required">
+      <label for="input-access-key" class="col-sm-2 col-form-label">{{ BACKEND_CH_ACCESS_KEY }}</label>
+      <div class="col-sm-10">
+       <input type="password" name="payment_mobipaid_access_key" value="" placeholder="{{ access_key_saved ? BACKEND_CH_ACCESS_KEY_SAVED : BACKEND_CH_ACCESS_KEY }}" id="input-access-key" class="form-control" autocomplete="new-password"/>
+       <div id="error-access-key" class="invalid-feedback"></div>
+       <div class="form-text">{{ BACKEND_CH_ACCESS_KEY_HELP }}</div>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-processing-status" class="col-sm-2 col-form-label">{{ BACKEND_CH_PROCESSING_STATUS }}</label>
+      <div class="col-sm-10">
+       <select name="payment_mobipaid_processing_status_id" id="input-processing-status" class="form-select">
+        {% for order_status in order_statuses %}
+        <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_mobipaid_processing_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+        {% endfor %}
+       </select>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-failed-status" class="col-sm-2 col-form-label">{{ BACKEND_CH_FAILED_STATUS }}</label>
+      <div class="col-sm-10">
+       <select name="payment_mobipaid_failed_status_id" id="input-failed-status" class="form-select">
+        {% for order_status in order_statuses %}
+        <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_mobipaid_failed_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+        {% endfor %}
+       </select>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-refund-status" class="col-sm-2 col-form-label">{{ BACKEND_CH_REFUND_STATUS }}</label>
+      <div class="col-sm-10">
+       <select name="payment_mobipaid_refund_status_id" id="input-refund-status" class="form-select">
+        {% for order_status in order_statuses %}
+        <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_mobipaid_refund_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+        {% endfor %}
+       </select>
+       <div id="error-order-status" class="invalid-feedback"></div>
+       <div class="form-text">{{ BACKEND_CH_REFUND_STATUS_HELP }}</div>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-geo-zone" class="col-sm-2 col-form-label">{{ BACKEND_CH_ZONE }}</label>
+      <div class="col-sm-10">
+       <select name="payment_mobipaid_geo_zone_id" id="input-geo-zone" class="form-select">
+        <option value="0">{{ text_all_zones }}</option>
+        {% for geo_zone in geo_zones %}
+        <option value="{{ geo_zone.geo_zone_id }}"{% if geo_zone.geo_zone_id == payment_mobipaid_geo_zone_id %} selected{% endif %}>{{ geo_zone.name }}</option>
+        {% endfor %}
+       </select>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-debug" class="col-sm-2 col-form-label">{{ BACKEND_CH_DEBUG }}</label>
+      <div class="col-sm-10">
+       <div class="form-check form-switch form-switch-lg">
+        <input type="hidden" name="payment_mobipaid_debug" value="0"/>
+        <input type="checkbox" name="payment_mobipaid_debug" value="1" id="input-debug" class="form-check-input"{% if payment_mobipaid_debug %} checked{% endif %}/>
+       </div>
+       <div class="form-text">{{ BACKEND_CH_DEBUG_HELP }}</div>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-status" class="col-sm-2 col-form-label">{{ BACKEND_CH_STATUS }}</label>
+      <div class="col-sm-10">
+       <div class="form-check form-switch form-switch-lg">
+        <input type="hidden" name="payment_mobipaid_status" value="0"/>
+        <input type="checkbox" name="payment_mobipaid_status" value="1" id="input-status" class="form-check-input"{% if payment_mobipaid_status %} checked{% endif %}/>
+       </div>
+      </div>
+     </div>
+     <div class="row mb-3">
+      <label for="input-sort-order" class="col-sm-2 col-form-label">{{ BACKEND_CH_ORDER }}</label>
+      <div class="col-sm-10">
+       <input type="text" name="payment_mobipaid_sort_order" value="{{ payment_mobipaid_sort_order }}" placeholder="{{ BACKEND_CH_ORDER }}" id="input-sort-order" class="form-control"/>
+      </div>
+     </div>
+    </form>
+   </div>
+  </div>
+ </div>
+</div>
+{{ footer }}

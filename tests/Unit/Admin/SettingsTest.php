@@ -45,7 +45,7 @@ final class SettingsTest extends TestCase
   $this->assertSame('1', $data['payment_mobipaid_failed_status_id']);
   $this->assertSame(11, $data['payment_mobipaid_refund_status_id']);
   $this->assertSame('', $data['payment_mobipaid_sort_order']);
-  $this->assertSame('1.1.1', $data['version']);
+  $this->assertSame('1.2.0', $data['version']);
   $this->assertSame('', $data['error_warning']);
   $this->assertSame('https://shop.test/index.php?route=extension/payment/mobipaid&amp;user_token=tok', $data['action']);
   $this->assertSame('https://shop.test/index.php?route=marketplace/extension&amp;user_token=tok&amp;type=payment', $data['cancel']);

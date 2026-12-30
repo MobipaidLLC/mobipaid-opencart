@@ -1,16 +1,16 @@
 <div align="center">
 
-  <h1>Mobipaid for OpenCart 3</h1>
+  <h1>Mobipaid for OpenCart</h1>
   <p>
-    Official OpenCart 3 payment extension for Mobipaid!
+    Official OpenCart payment extension for Mobipaid!
   </p>
 
   <h4>
-    <a href="https://github.com/MobipaidLLC/mobipaid-opencart3#readme">Documentation</a>
+    <a href="https://github.com/MobipaidLLC/mobipaid-opencart#readme">Documentation</a>
     <span> · </span>
-    <a href="https://github.com/MobipaidLLC/mobipaid-opencart3/issues/">Report Bug</a>
+    <a href="https://github.com/MobipaidLLC/mobipaid-opencart/issues/">Report Bug</a>
     <span> · </span>
-    <a href="https://github.com/MobipaidLLC/mobipaid-opencart3/issues/">Request Feature</a>
+    <a href="https://github.com/MobipaidLLC/mobipaid-opencart/issues/">Request Feature</a>
   </h4>
 </div>
 
@@ -20,7 +20,7 @@
 
 ## 📝 About the Project
 
-The **Mobipaid for OpenCart 3** extension lets merchants accept card-not-present payments in their OpenCart store. Customers pay on Mobipaid's hosted payment page with credit/debit cards, Apple Pay, Google Pay, SEPA, Nedbank EFT and more, and the order is updated by a signed webhook.
+The **Mobipaid for OpenCart** extension lets merchants accept card-not-present payments in their OpenCart store. Customers pay on Mobipaid's hosted payment page with credit/debit cards, Apple Pay, Google Pay, SEPA, Nedbank EFT and more, and the order is updated by a signed webhook.
 
 <!-- Features -->
 
@@ -42,8 +42,13 @@ The **Mobipaid for OpenCart 3** extension lets merchants accept card-not-present
 
 ### 🔧 Prerequisites
 
-- **OpenCart** (v3.0.3.9 – v3.0.5.1)
-- **PHP** (v7.4+ required, as supported by your OpenCart version)
+- **OpenCart** and **PHP**:
+
+  | OpenCart          | PHP  | Source           | Package                            |
+  | ----------------- | ---- | ---------------- | ---------------------------------- |
+  | 4.1.0.0 – 4.1.0.4 | 8.1+ | `src/opencart4/` | `mobipaid.ocmod.zip`               |
+  | 3.0.3.9 – 3.0.5.1 | 7.4+ | `src/opencart3/` | `mobipaid-opencart3-<version>.zip` |
+
 - **SSL Certificate** (HTTPS required for production mode)
 - An active **Mobipaid Merchant Account** and **API Access Key** from the [Mobipaid Portal](https://merchant.mobipaid.com)
 
@@ -51,7 +56,17 @@ The **Mobipaid for OpenCart 3** extension lets merchants accept card-not-present
 
 ### 🏃 Installation
 
-1. Copy the contents of `src/` into your OpenCart root, so `src/admin` merges into `admin` and `src/catalog` into `catalog`.
+**OpenCart 4**
+
+1. Go to **Extensions > Installer**, upload `mobipaid.ocmod.zip`, then click **Install** next to it. Do not rename the file: OpenCart uses the name as the extension code.
+2. Go to **Extensions > Extensions > Payments**, install **Mobipaid**, then click **Edit**.
+3. Enter your access key, check the order statuses, turn on **Status** and save.
+
+To update, uninstall Mobipaid under **Extensions > Extensions > Payments**, uninstall and delete it under **Extensions > Installer**, then install the new zip and enter the settings again. Payment records are kept.
+
+**OpenCart 3**
+
+1. Copy the contents of the package's `upload/` folder into your OpenCart root, so `admin` and `catalog` merge with the existing folders. The Extension Installer does not allow all of these folders.
 2. Go to **Extensions > Extensions > Payments**, install **Mobipaid**, then click **Edit**.
 3. Enter your access key, check the order statuses and set **Status** to **Enabled**.
 4. Optional: to show the logo at checkout, apply the core edit in [docs/readme.txt](docs/readme.txt). Refunds work without edits.
@@ -83,6 +98,7 @@ The **Mobipaid for OpenCart 3** extension lets merchants accept card-not-present
   composer test:coverage   # fails below 100%
   composer lint            # PSR-12 and security checks
   composer lint:compat     # PHP 7.4+ compatibility
+  python .github/scripts/build-packages.py   # both packages, into build/
 ```
 
 See [tests/README.md](tests/README.md) for details.
@@ -105,7 +121,7 @@ This extension is licensed under the [GNU General Public License v3.0](./LICENSE
 
 Mobipaid Team - [info@mobipaid.com](mailto:info@mobipaid.com)
 
-Project Link: [https://github.com/MobipaidLLC/mobipaid-opencart3](https://github.com/MobipaidLLC/mobipaid-opencart3)
+Project Link: [https://github.com/MobipaidLLC/mobipaid-opencart](https://github.com/MobipaidLLC/mobipaid-opencart)
 
 <!-- Acknowledgements -->
 
@@ -114,5 +130,5 @@ Project Link: [https://github.com/MobipaidLLC/mobipaid-opencart3](https://github
 We extend our gratitude to the creators and maintainers of the outstanding tools and libraries that power this project:
 
 - [OpenCart](https://www.opencart.com/) - For the eCommerce platform and extension architecture.
-- [Twig](https://twig.symfony.com/) - For the template engine behind OpenCart 3 views.
+- [Twig](https://twig.symfony.com/) - For the template engine behind OpenCart views.
 - [Mobipaid Engineering](https://mobipaid.com) - For payment infrastructure and API v2 services.

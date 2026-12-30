@@ -1,0 +1,7 @@
+{
+  "name": "Mobipaid Payment",
+  "description": "Accept cards, Apple Pay, Google Pay, SEPA and more on Mobipaid's hosted payment page.",
+  "version": "1.2.0",
+  "author": "Mobipaid",
+  "link": "https://github.com/MobipaidLLC/mobipaid-opencart"
+}

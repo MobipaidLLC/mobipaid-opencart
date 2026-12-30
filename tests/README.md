@@ -1,6 +1,6 @@
 # Tests
 
-Unit tests for the extension in `../src`. They run without OpenCart, a database or network access: `stubs/opencart.php` holds small doubles for the OpenCart classes the extension uses, and `Doubles/` holds an in-memory database and the core models it calls.
+Unit tests for the extension in `../src/opencart3` and `../src/opencart4`. They run without OpenCart, a database or network access: `stubs/opencart.php` holds small doubles for the OpenCart classes the extension uses, and `Doubles/` holds an in-memory database and the core models it calls.
 
 | Folder / file                   | What it covers                                                                      |
 | ------------------------------- | ----------------------------------------------------------------------------------- |
@@ -12,6 +12,8 @@ Unit tests for the extension in `../src`. They run without OpenCart, a database 
 | `Unit/Admin/SettingsTest.php`   | Settings form, validation, saved access key, install and table upgrade              |
 | `Unit/TemplateTest.php`         | Twig templates rendered as OpenCart 3 does (autoescape off)                         |
 | `Unit/LanguageTest.php`         | Every admin and catalog translation has the keys and placeholders of en-gb          |
+| `Unit/OpenCart4/`               | The same areas for OpenCart 4, with `TestCase4.php` and `stubs/opencart4.php`       |
+| `Unit/OpenCart4/ParityTest.php` | Shared classes and translations are equal in both versions                          |
 | `Unit/DocblockFormatTest.php`   | One docblock format across the extension PHP source                                 |
 
 Admin and catalog declare classes with the same names (as OpenCart does), so `Unit/Admin` tests run in separate processes.
