@@ -1,6 +1,6 @@
 {
- "name": "mobipaid/mobipaid-opencart3",
- "description": "Development tooling for the Mobipaid OpenCart 3 payment extension",
+ "name": "mobipaid/mobipaid-opencart",
+ "description": "Development tooling for the Mobipaid OpenCart payment extension",
  "type": "project",
  "license": "GPL-3.0-or-later",
  "require": {

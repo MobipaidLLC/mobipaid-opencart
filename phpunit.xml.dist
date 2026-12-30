@@ -24,8 +24,12 @@
    <directory suffix=".php">src</directory>
   </include>
   <exclude>
-   <directory>src/admin/language</directory>
-   <directory>src/catalog/language</directory>
+   <directory>src/opencart3/admin/language</directory>
+   <directory>src/opencart3/catalog/language</directory>
+   <directory>src/opencart4/admin/language</directory>
+   <directory>src/opencart4/catalog/language</directory>
+   <!-- Copies of the OpenCart 3 classes, kept equal by ParityTest. -->
+   <directory>src/opencart4/system/library</directory>
   </exclude>
  </source>
 

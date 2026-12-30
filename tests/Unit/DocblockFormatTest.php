@@ -23,15 +23,15 @@ final class DocblockFormatTest extends TestCase
  /** Tokens that may sit between a docblock and the declaration it documents. */
  private const MODIFIERS = [T_WHITESPACE, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_FINAL, T_ABSTRACT, T_READONLY];
 
- /** Extension PHP files outside language folders, relative to src. */
+ /** Extension PHP files outside language folders, relative to src/. */
  private static function files(array $extensions): array
  {
   $files = [];
-  $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(MOBIPAID_SRC, \FilesystemIterator::SKIP_DOTS));
+  $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(dirname(MOBIPAID_SRC), \FilesystemIterator::SKIP_DOTS));
   foreach ($iterator as $file) {
    $isLanguage = str_contains(str_replace('\\', '/', $file->getPathname()), '/language/');
    if (!$isLanguage && in_array($file->getExtension(), $extensions, true)) {
-    $relative = str_replace('\\', '/', substr($file->getPathname(), strlen(MOBIPAID_SRC) + 1));
+    $relative = str_replace('\\', '/', substr($file->getPathname(), strlen(dirname(MOBIPAID_SRC)) + 1));
     $files[$relative] = [$relative];
    }
   }
@@ -48,14 +48,14 @@ final class DocblockFormatTest extends TestCase
  #[DataProvider('php_files')]
  public function test_php_docblocks_follow_the_format(string $file): void
  {
-  $errors = $this->check_php(MOBIPAID_SRC . '/' . $file);
+  $errors = $this->check_php(dirname(MOBIPAID_SRC) . '/' . $file);
 
   $this->assertSame([], $errors, $file . ":\n" . implode("\n", $errors));
  }
 
  public function test_checker_finds_every_module_file(): void
  {
-  $this->assertCount(10, self::php_files());
+  $this->assertCount(17, self::php_files());
  }
 
  public function test_checker_rejects_badly_formatted_docblocks(): void

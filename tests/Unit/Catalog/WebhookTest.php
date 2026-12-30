@@ -157,6 +157,7 @@ final class WebhookTest extends TestCase
 
   $this->assertSame(['HTTP/1.1 500 Internal Server Error', 'Content-Type: text/plain; charset=utf-8'], $response->headers);
   $this->assertStringContainsString('WARNING Mobipaid could not update order #42: Deadlock', $this->log());
+  $this->assertStringNotContainsString('INSERT', implode("\n", $this->db->queries), 'A failed update is not recorded as paid.');
  }
 
  public function test_invalid_tokens_and_unknown_orders_are_forbidden(): void
